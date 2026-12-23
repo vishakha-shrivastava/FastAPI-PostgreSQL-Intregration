@@ -48,21 +48,21 @@ README.md – Provides project information and setup instructions.
 
 4. Installation and setup
 
-1. Create a Virtual Environment
+Step 1. Create a Virtual Environment
 
 python -m venv venv
 
-2. Activate the virtual environment on Windows:
+Step 2. Activate the virtual environment on Windows:
 
 venv\Scripts\activate
 
-3. Install Dependencies
+Step 3. Install Dependencies
 
 Install all required Python packages using requirements.txt:
 
 pip install -r requirements.txt
 
-4. Create the PostgreSQL Database
+Step 4. Create the PostgreSQL Database
 
 Open pgAdmin or PostgreSQL and create a database named:
 CREATE DATABASE task_management;
