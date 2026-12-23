@@ -83,7 +83,7 @@ Replace the username, password, and database name with your actual PostgreSQL cr
 
 The .env.example file contains placeholder values to help other developers configure their environment.
 
-5. Run the Application
+6. Run the Application
 
 Start the FastAPI application using Uvicorn:
 
@@ -93,7 +93,7 @@ The application will run at:
 
 http://127.0.0.1:8000
 
-6. API Documentation
+7. API Documentation
 
 FastAPI provides interactive API documentation through Swagger UI.
 
@@ -129,7 +129,7 @@ If multiple tasks have the same priority, they are sorted by task ID in ascendin
 Filtering and sorting can also be combined: GET /tasks?sort_by=priority
 
 
-7. Testing
+8. Testing
 
 The application can be tested using Swagger UI (/docs) or another API testing tool.
 
