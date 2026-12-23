@@ -112,29 +112,6 @@ def update_task(
         models.Task.id == task_id
     ).first()
 
-    if task is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Task not found"
-        )
-
-    update_data = updated_task.model_dump(exclude_unset=True)
-
-    if "title" in update_data and update_data["title"] is None:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="Title cannot be null"
-        )
-
-    if "priority" in update_data and update_data["priority"] is None:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="Priority cannot be null"
-        )
-
-    for field, value in update_data.items():
-        setattr(task, field, value)
-
     db.commit()
     db.refresh(task)
 
