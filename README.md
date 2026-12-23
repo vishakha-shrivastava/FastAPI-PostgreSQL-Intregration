@@ -10,8 +10,57 @@ The API also supports priority-based sorting, where tasks are arranged in the fo
 
 High → Medium → Low
 
+2. Technologies Used
 
-2. Database Configuration
+Python 
+FastAPI 
+PostgreSQL 
+SQLAlchemy  
+Pydantic 
+Uvicorn 
+python-dotenv
+
+3. Basic project Structure
+main.py – Defines FastAPI application and API endpoints.
+
+database.py – Configures PostgreSQL connection and database sessions.
+
+models.py – Defines SQLAlchemy database models.
+
+schemas.py – Defines Pydantic schemas for request validation and API responses.
+
+.env – Stores database connection credentials and environment variables.
+
+.env.example – Provides placeholder environment configuration.
+
+.gitignore – Specifies files and folders that should not be tracked by Git.
+
+requirements.txt – Contains the Python dependencies required to run the application.
+
+README.md – Provides project information and setup instructions.
+
+4. Installation and setup
+
+1. Create a Virtual Environment
+
+python -m venv venv
+
+2. Activate the virtual environment on Windows:
+
+venv\Scripts\activate
+
+3. Install Dependencies
+
+Install all required Python packages using requirements.txt:
+
+pip install -r requirements.txt
+
+4. Create the PostgreSQL Database
+
+Open pgAdmin or PostgreSQL and create a database named:
+CREATE DATABASE task_management;
+
+5. Database Configuration
 
 This project uses PostgreSQL as its database.
 
@@ -27,16 +76,7 @@ Replace the username, password, and database name with your actual PostgreSQL cr
 
 The .env.example file contains placeholder values to help other developers configure their environment.
 
-3. Step 4: Configure Environment Variables
-
-Create a .env file in the project root directory.
-
-Add your PostgreSQL database connection URL:
-
-DATABASE_URL=
-postgresql://username:password@localhost:5432/task_management
-
-Step 5: Run the Application
+5. Run the Application
 
 Start the FastAPI application using Uvicorn:
 
@@ -46,7 +86,7 @@ The application will run at:
 
 http://127.0.0.1:8000
 
-4. API Documentation
+6. API Documentation
 
 FastAPI provides interactive API documentation through Swagger UI.
 
@@ -56,25 +96,18 @@ http://127.0.0.1:8000/docs
 
 You can use Swagger UI to test all available API endpoints.
 
-Filtering Tasks
+1. Filtering Tasks
 
-Filter tasks by priority:
+Filter tasks by priority: GET /tasks?priority=high
 
-GET /tasks?priority=high
+Filter tasks by completion status: GET /tasks?completed=true
 
-Filter tasks by completion status:
+Combine both filters: GET /tasks?priority=high&completed=false
 
-GET /tasks?completed=true
 
-Both filters can be used together:
+2. Priority-Based Sorting
 
-GET /tasks?priority=high&completed=false
-
-Priority-Based Sorting
-
-Sort tasks according to priority:
-
-GET /tasks?sort_by=priority
+Sort tasks by priority:GET /tasks?sort_by=priority
 
 The sorting order is:
 
@@ -84,39 +117,38 @@ Medium
 
 Low
 
-Tasks with the same priority are sorted by their ID in ascending order.
+If multiple tasks have the same priority, they are sorted by task ID in ascending order.
 
-Filtering and sorting can also be combined:
+Filtering and sorting can also be combined: GET /tasks?sort_by=priority
 
-GET /tasks?completed=false&sort_by=priority
 
-5. Testing
+7. Testing
 
 The application can be tested using Swagger UI (/docs) or another API testing tool.
 
 The following operations should be tested:
 
-Create a new task.
+1.Create a new task.
 
-Retrieve all tasks.
+2.Retrieve all tasks.
 
-Retrieve a task using its ID.
+3.Retrieve a task using its ID.
 
-Update task details.
+4.Update task details.
 
-Delete an existing task.
+5.Delete an existing task.
 
-Filter tasks by priority.
+6.Filter tasks by priority.
 
-Filter tasks by completion status.
+7.Filter tasks by completion status.
 
-Sort tasks by priority.
+8.Sort tasks by priority.
 
-Combine filtering and sorting.
+9.Combine filtering and sorting.
 
-Verify validation errors for invalid task data.
+10.Verify validation errors for invalid task data.
 
-Verify 404 responses for nonexistent task IDs.
+11.Verify 404 responses for nonexistent task IDs.
 
-Restart the application and confirm that saved tasks remain available in PostgreSQL.
+12.Restart the application and confirm that saved tasks remain available in PostgreSQL.
 
