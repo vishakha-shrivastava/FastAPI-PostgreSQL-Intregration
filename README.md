@@ -13,14 +13,21 @@ High → Medium → Low
 2. Technologies Used
 
 Python 
+
 FastAPI 
+
 PostgreSQL 
+
 SQLAlchemy  
+
 Pydantic 
+
 Uvicorn 
+
 python-dotenv
 
 3. Basic project Structure
+
 main.py – Defines FastAPI application and API endpoints.
 
 database.py – Configures PostgreSQL connection and database sessions.
