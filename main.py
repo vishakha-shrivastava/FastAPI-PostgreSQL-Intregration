@@ -112,6 +112,17 @@ def update_task(
         models.Task.id == task_id
     ).first()
 
+    if task is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Task not found"
+        )
+
+    task.title = updated_task.title
+    task.description = updated_task.description
+    task.priority = updated_task.priority
+    task.completed = updated_task.completed
+
     db.commit()
     db.refresh(task)
 
